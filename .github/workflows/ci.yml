@@ -1,0 +1,22 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      SOPS_VERSION: v3.9.4
+    steps:
+      - uses: actions/checkout@v4
+      - name: install sops and age
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq age
+          curl -fsSL -o /tmp/sops "https://github.com/getsops/sops/releases/download/${SOPS_VERSION}/sops-${SOPS_VERSION}.linux.amd64"
+          sudo install -m 755 /tmp/sops /usr/local/bin/sops
+          sops --version
+      - name: shellcheck
+        run: shellcheck -S error scripts/*.sh test/run.sh
+      - name: end-to-end test (stub ssh, real sops + age)
+        run: ./test/run.sh

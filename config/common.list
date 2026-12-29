@@ -1,0 +1,23 @@
+# What to pull from EVERY host (in addition to config/<name>.list)
+#
+#   file      <path>              plain file    -> hosts/<host>/<path>
+#   secret    <path>              file with secrets, stored ENCRYPTED -> secrets/<host>/<path>.sops.json
+#   dir       <path>              whole directory (plain)
+#   cmd       <name> <command>    command output -> hosts/<host>/_state/<name>
+#   secretcmd <name> <command>    same, encrypted; runs only with --dumps (e.g. database dumps)
+#
+# Paths missing on a host are skipped with a note. Paths must not contain single quotes.
+
+dir    /etc/ssh/sshd_config.d
+dir    /etc/sysctl.d
+file   /etc/fstab
+
+cmd    ufw.txt           ufw status numbered 2>/dev/null || true
+cmd    nft.txt           nft list ruleset 2>/dev/null || true
+cmd    ip-addr.txt       ip -br addr
+cmd    listen.txt        ss -ltnup
+cmd    enabled-units.txt systemctl list-unit-files --state=enabled --no-pager
+cmd    docker-ps.txt     docker ps --format '{{.Names}}\t{{.Image}}\t{{.Status}}' 2>/dev/null || true
+cmd    crontab.txt       crontab -l 2>/dev/null || true
+cmd    packages.txt      dpkg-query -W -f='${Package} ${Version}\n' 2>/dev/null || rpm -qa 2>/dev/null || true
+cmd    os.txt            uname -a; cat /etc/os-release

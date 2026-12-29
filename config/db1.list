@@ -1,0 +1,8 @@
+# Example: a database server
+file   /etc/postgresql/16/main/postgresql.conf
+file   /etc/postgresql/16/main/pg_hba.conf
+# Full dump, encrypted, only with --dumps. Strip lines that change on every run,
+# otherwise every pull looks like a change (PostgreSQL 17.6+ adds a random \restrict key):
+secretcmd db.sql sudo -u postgres pg_dumpall | grep -vE '^.(un)?restrict '
+# The same from a container that has POSTGRES_USER set:
+# secretcmd db.sql docker exec my-db sh -c 'pg_dumpall -U "$POSTGRES_USER"' | grep -vE '^.(un)?restrict '

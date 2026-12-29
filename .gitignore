@@ -1,0 +1,8 @@
+# Never commit plaintext secrets
+*.key
+*.pem
+.env
+*.dec
+*.tmp
+keys.txt
+.DS_Store

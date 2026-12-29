@@ -1,0 +1,7 @@
+# Example: a web server
+dir    /etc/nginx/sites-available
+file   /etc/nginx/nginx.conf
+file   /etc/nginx/ssl/site.crt
+secret /etc/nginx/ssl/site.key
+file   /opt/app/docker-compose.yml
+secret /opt/app/.env

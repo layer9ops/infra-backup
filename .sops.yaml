@@ -1,0 +1,6 @@
+# Every file encrypted from this repository uses this age recipient.
+# Replace the placeholder with the "age1..." public key printed by age-keygen.
+# To let a second person or a CI job decrypt, add their public key separated by a comma.
+creation_rules:
+  - path_regex: .*
+    age: AGE_PUBLIC_KEY_HERE
